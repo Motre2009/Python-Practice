@@ -1,0 +1,17 @@
+[project]
+name = "dunder-and-decorators"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = []
+
+[tool.ruff]
+line-length = 88
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["UP047"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
