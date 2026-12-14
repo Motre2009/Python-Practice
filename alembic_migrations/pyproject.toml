@@ -1,0 +1,37 @@
+[project]
+name = "alembic-migrations"
+version = "0.1.0"
+description = "TaskForge Alembic migrations homework"
+requires-python = ">=3.14"
+dependencies = [
+    "alembic",
+    "sqlalchemy[asyncio]",
+    "asyncpg",
+    "aiosqlite",
+    "fastapi",
+    "httpx",
+    "pytest",
+    "pytest-asyncio",
+    "pydantic[email]",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["task1_2_alembic_taskforge"]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+exclude = ["task1_2_alembic_taskforge/alembic"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["B008", "UP037"]
+
+[tool.mypy]
+python_version = "3.14"
+disallow_untyped_defs = true
+check_untyped_defs = true
+warn_unused_ignores = true
+exclude = ["task1_2_alembic_taskforge/alembic"]
